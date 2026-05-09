@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout — Nexura</title>
+  <meta name="description" content="Complete your Nexura order. Secure checkout with dummy Razorpay integration.">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">NEX<span>URA</span></a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">🌙</button>
+        <button class="cart-icon" id="cart-icon-btn" aria-label="Open cart">🛒<span class="cart-badge" id="cart-badge">0</span></button>
+        <div class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </nav>
+  <div class="nav-overlay" id="nav-overlay"></div>
+
+  <!-- CART SIDEBAR -->
+  <div class="cart-overlay" id="cart-overlay"></div>
+  <aside class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-sidebar-header"><h3>Your Cart</h3><button class="cart-sidebar-close" aria-label="Close cart">✕</button></div>
+    <div class="cart-sidebar-items"></div>
+    <div class="cart-sidebar-footer">
+      <div class="cart-total"><span>Total</span><span class="cart-sidebar-total">$0</span></div>
+      <button class="btn btn-primary cart-sidebar-checkout">View Cart</button>
+    </div>
+  </aside>
+
+  <!-- CHECKOUT PAGE -->
+  <main class="checkout-page page-enter">
+    <div class="container">
+
+      <!-- Checkout Form -->
+      <div class="checkout-layout" id="checkout-form-section">
+        <div>
+          <h1 style="margin-bottom:var(--space-2xl);">Check<span class="text-accent">out</span></h1>
+
+          <form class="checkout-form" id="checkout-form">
+            <h3>Shipping Information</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="first-name">First Name</label>
+                <input type="text" id="first-name" placeholder="John" required>
+              </div>
+              <div class="form-group">
+                <label for="last-name">Last Name</label>
+                <input type="text" id="last-name" placeholder="Doe" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" placeholder="john@example.com" required>
+            </div>
+            <div class="form-group">
+              <label for="address">Address</label>
+              <input type="text" id="address" placeholder="123 Nexura Street" required>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="city">City</label>
+                <input type="text" id="city" placeholder="New York" required>
+              </div>
+              <div class="form-group">
+                <label for="zip">ZIP Code</label>
+                <input type="text" id="zip" placeholder="10001" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone</label>
+              <input type="tel" id="phone" placeholder="+1 (555) 000-0000">
+            </div>
+
+            <h3 style="margin-top:var(--space-xl);">Payment</h3>
+            <div class="form-group">
+              <label for="card-number">Card Number</label>
+              <input type="text" id="card-number" placeholder="4242 4242 4242 4242" maxlength="19" required>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="card-expiry">Expiry</label>
+                <input type="text" id="card-expiry" placeholder="MM/YY" maxlength="5" required>
+              </div>
+              <div class="form-group">
+                <label for="card-cvv">CVV</label>
+                <input type="text" id="card-cvv" placeholder="123" maxlength="4" required>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="margin-top:var(--space-lg); width:100%;">
+              Pay with Razorpay →
+            </button>
+            <p style="text-align:center; font-size:var(--fs-xs); margin-top:var(--space-sm); color:var(--text-muted);">
+              🔒 This is a dummy payment — no real charges will be made.
+            </p>
+          </form>
+        </div>
+
+        <!-- Order Summary -->
+        <div class="order-summary" id="checkout-summary">
+          <h3>Order Summary</h3>
+          <div id="checkout-items-list" style="margin-bottom:var(--space-md);"></div>
+          <div class="summary-row"><span>Subtotal</span><span id="co-subtotal">$0</span></div>
+          <div class="summary-row"><span>Shipping</span><span>Free</span></div>
+          <div class="summary-row"><span>Tax (8%)</span><span id="co-tax">$0</span></div>
+          <div class="summary-row total"><span>Total</span><span id="co-total">$0</span></div>
+        </div>
+      </div>
+
+      <!-- Payment Success Screen -->
+      <div class="payment-success" id="payment-success">
+        <div class="success-icon">✓</div>
+        <h2>Payment Successful!</h2>
+        <p>Thank you for your order. Your confirmation has been sent to your email.</p>
+        <p style="font-size:var(--fs-sm); color:var(--text-muted);">Order #NXR-<span id="order-id"></span></p>
+        <a href="index.html" class="btn btn-primary" style="margin-top:var(--space-md);">Continue Shopping →</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">NEX<span>URA</span></a>
+          <p>Premium products for those who demand more.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Twitter">𝕏</a>
+            <a href="#" aria-label="Instagram">📷</a>
+            <a href="#" aria-label="YouTube">▶</a>
+            <a href="#" aria-label="Discord">💬</a>
+          </div>
+        </div>
+        <div class="footer-col"><h4>Shop</h4><a href="products.html">All Products</a><a href="products.html?category=Tech">Tech</a><a href="products.html?category=Fashion">Fashion</a></div>
+        <div class="footer-col"><h4>Company</h4><a href="about.html">About</a><a href="contact.html">Contact</a></div>
+        <div class="footer-col"><h4>Support</h4><a href="#">FAQ</a><a href="#">Shipping</a><a href="#">Returns</a></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 Nexura. All rights reserved.</span><span>Built with obsession.</span></div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/toast.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/cursor.js"></script>
+  <script>
+    /* ── Render checkout summary ── */
+    function renderCheckoutSummary() {
+      const cart = getCart();
+      const listEl = document.getElementById('checkout-items-list');
+
+      if (cart.length === 0) {
+        if (listEl) listEl.innerHTML = '<p style="color:var(--text-tertiary);font-size:var(--fs-sm);">No items in cart</p>';
+      } else if (listEl) {
+        listEl.innerHTML = cart.map(item => {
+          const p = products.find(prod => prod.id === item.id);
+          if (!p) return '';
+          return `
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:var(--space-sm) 0; border-bottom:1px solid var(--border-secondary); font-size:var(--fs-sm);">
+              <span>${p.emoji} ${p.name} × ${item.qty}</span>
+              <span style="font-weight:600;">$${p.price * item.qty}</span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const subtotal = getCartTotal();
+      const tax = Math.round(subtotal * 0.08);
+      const total = subtotal + tax;
+
+      const set = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+      set('co-subtotal', `$${subtotal}`);
+      set('co-tax', `$${tax}`);
+      set('co-total', `$${total}`);
+    }
+
+    /* ── Card number formatting ── */
+    const cardInput = document.getElementById('card-number');
+    if (cardInput) {
+      cardInput.addEventListener('input', (e) => {
+        let v = e.target.value.replace(/\D/g, '').substring(0, 16);
+        e.target.value = v.replace(/(.{4})/g, '$1 ').trim();
+      });
+    }
+
+    /* ── Expiry formatting ── */
+    const expiryInput = document.getElementById('card-expiry');
+    if (expiryInput) {
+      expiryInput.addEventListener('input', (e) => {
+        let v = e.target.value.replace(/\D/g, '').substring(0, 4);
+        if (v.length >= 2) v = v.substring(0, 2) + '/' + v.substring(2);
+        e.target.value = v;
+      });
+    }
+
+    /* ── Form submit = dummy payment ── */
+    const form = document.getElementById('checkout-form');
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        /* Simulate processing */
+        const submitBtn = form.querySelector('button[type="submit"]');
+        submitBtn.textContent = 'Processing...';
+        submitBtn.disabled = true;
+
+        setTimeout(() => {
+          /* Generate order ID */
+          const orderId = Math.random().toString(36).substring(2, 8).toUpperCase();
+          document.getElementById('order-id').textContent = orderId;
+
+          /* Clear cart */
+          localStorage.removeItem('nexura-cart');
+          updateCartBadge();
+
+          /* Show success */
+          document.getElementById('checkout-form-section').style.display = 'none';
+          const success = document.getElementById('payment-success');
+          success.classList.add('show');
+
+          showToast('Payment successful! 🎉', 'success');
+        }, 2000);
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      setupThemeToggle();
+      setupNavbar();
+      setupCartSidebar();
+      setupCursor();
+      renderCheckoutSummary();
+    });
+  </script>
+</body>
+</html>

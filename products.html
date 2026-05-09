@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products — Nexura</title>
+  <meta name="description" content="Browse all Nexura products. Filter by category, price, and sort by popularity, price, or new arrivals.">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">NEX<span>URA</span></a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">🌙</button>
+        <button class="cart-icon" id="cart-icon-btn" aria-label="Open cart">🛒<span class="cart-badge" id="cart-badge">0</span></button>
+        <div class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </nav>
+  <div class="nav-overlay" id="nav-overlay"></div>
+
+  <!-- CART SIDEBAR -->
+  <div class="cart-overlay" id="cart-overlay"></div>
+  <aside class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-sidebar-header"><h3>Your Cart</h3><button class="cart-sidebar-close" aria-label="Close cart">✕</button></div>
+    <div class="cart-sidebar-items"></div>
+    <div class="cart-sidebar-footer">
+      <div class="cart-total"><span>Total</span><span class="cart-sidebar-total">$0</span></div>
+      <button class="btn btn-primary cart-sidebar-checkout">View Cart</button>
+    </div>
+  </aside>
+
+  <!-- PRODUCTS PAGE -->
+  <main class="products-page page-enter">
+    <div class="container">
+      <div class="section-header" style="margin-bottom:var(--space-2xl);">
+        <h1>All <span class="text-accent">Products</span></h1>
+        <p>Browse our complete collection. Filter, search, and find your next obsession.</p>
+      </div>
+
+      <div class="products-layout">
+        <!-- FILTERS SIDEBAR -->
+        <aside class="filters-sidebar">
+          <div class="filter-group">
+            <h4>Category</h4>
+            <div class="filter-categories">
+              <button class="filter-btn active" data-category="All">All</button>
+              <button class="filter-btn" data-category="Tech">💻 Tech</button>
+              <button class="filter-btn" data-category="Fashion">👗 Fashion</button>
+              <button class="filter-btn" data-category="Gaming">🎮 Gaming</button>
+              <button class="filter-btn" data-category="Accessories">⌚ Accessories</button>
+              <button class="filter-btn" data-category="Audio">🎧 Audio</button>
+              <button class="filter-btn" data-category="Lifestyle">🌿 Lifestyle</button>
+            </div>
+          </div>
+          <div class="filter-group">
+            <h4>Max Price</h4>
+            <div class="price-range">
+              <input type="range" id="price-range" min="0" max="1500" value="1500" step="10">
+              <div class="price-value"><span>$0</span><span id="price-label">$1500</span></div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- PRODUCTS MAIN -->
+        <div>
+          <div class="products-toolbar">
+            <div class="search-box">
+              <span class="search-icon">🔍</span>
+              <input type="text" id="search-input" placeholder="Search products..." aria-label="Search products">
+            </div>
+            <select class="sort-select" id="sort-select" aria-label="Sort products">
+              <option value="popularity">Sort: Popularity</option>
+              <option value="price-asc">Price: Low → High</option>
+              <option value="price-desc">Price: High → Low</option>
+              <option value="rating">Top Rated</option>
+              <option value="new">New Arrivals</option>
+            </select>
+          </div>
+          <div class="products-grid stagger" id="products-grid">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">NEX<span>URA</span></a>
+          <p>Premium products for those who demand more.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Twitter">𝕏</a>
+            <a href="#" aria-label="Instagram">📷</a>
+            <a href="#" aria-label="YouTube">▶</a>
+            <a href="#" aria-label="Discord">💬</a>
+          </div>
+        </div>
+        <div class="footer-col"><h4>Shop</h4><a href="products.html">All Products</a><a href="products.html?category=Tech">Tech</a><a href="products.html?category=Fashion">Fashion</a></div>
+        <div class="footer-col"><h4>Company</h4><a href="about.html">About</a><a href="contact.html">Contact</a></div>
+        <div class="footer-col"><h4>Support</h4><a href="#">FAQ</a><a href="#">Shipping</a><a href="#">Returns</a></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 Nexura. All rights reserved.</span><span>Built with obsession.</span></div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/toast.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/cursor.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      setupThemeToggle();
+      setupNavbar();
+      setupCartSidebar();
+      setupModal();
+      setupCursor();
+      setupFilters();
+      renderProducts();
+    });
+  </script>
+</body>
+</html>

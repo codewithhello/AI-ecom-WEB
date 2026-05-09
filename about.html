@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — Nexura</title>
+  <meta name="description" content="Learn about Nexura — our mission to create premium, futuristic products for those who refuse to blend in.">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">NEX<span>URA</span></a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">🌙</button>
+        <button class="cart-icon" id="cart-icon-btn" aria-label="Open cart">🛒<span class="cart-badge" id="cart-badge">0</span></button>
+        <div class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </nav>
+  <div class="nav-overlay" id="nav-overlay"></div>
+
+  <!-- CART SIDEBAR -->
+  <div class="cart-overlay" id="cart-overlay"></div>
+  <aside class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-sidebar-header"><h3>Your Cart</h3><button class="cart-sidebar-close" aria-label="Close cart">✕</button></div>
+    <div class="cart-sidebar-items"></div>
+    <div class="cart-sidebar-footer">
+      <div class="cart-total"><span>Total</span><span class="cart-sidebar-total">$0</span></div>
+      <button class="btn btn-primary cart-sidebar-checkout">View Cart</button>
+    </div>
+  </aside>
+
+  <!-- ABOUT PAGE -->
+  <main class="about-page page-enter">
+    <div class="container">
+      <div class="about-hero reveal">
+        <div class="hero-tag" style="margin-bottom:var(--space-lg);">
+          <span class="dot"></span>
+          Est. 2024
+        </div>
+        <h1>We Build for the <span class="text-gradient">Obsessed</span></h1>
+        <p>Nexura isn't just a store — it's a statement. We curate products that sit at the intersection of technology, design, and raw ambition. Every item we carry is chosen because it refuses to be ordinary.</p>
+      </div>
+
+      <!-- Stats -->
+      <div class="categories-grid reveal" style="margin:var(--space-3xl) 0;">
+        <div class="category-card">
+          <div class="cat-icon" style="font-size:var(--fs-3xl); font-weight:900; color:var(--accent);">50K+</div>
+          <div class="cat-name">Customers</div>
+        </div>
+        <div class="category-card">
+          <div class="cat-icon" style="font-size:var(--fs-3xl); font-weight:900; color:var(--accent);">200+</div>
+          <div class="cat-name">Products</div>
+        </div>
+        <div class="category-card">
+          <div class="cat-icon" style="font-size:var(--fs-3xl); font-weight:900; color:var(--accent);">30+</div>
+          <div class="cat-name">Countries</div>
+        </div>
+        <div class="category-card">
+          <div class="cat-icon" style="font-size:var(--fs-3xl); font-weight:900; color:var(--accent);">4.9★</div>
+          <div class="cat-name">Avg Rating</div>
+        </div>
+      </div>
+
+      <!-- Values -->
+      <div class="section-header reveal">
+        <h2>Our <span class="text-accent">Values</span></h2>
+        <p>The principles that drive every decision we make.</p>
+      </div>
+
+      <div class="about-grid stagger">
+        <div class="about-card reveal">
+          <div class="card-icon">⚡</div>
+          <h3>Relentless Quality</h3>
+          <p>We test every product obsessively. If it doesn't exceed our standards, it doesn't make the cut. Period.</p>
+        </div>
+        <div class="about-card reveal">
+          <div class="card-icon">🎯</div>
+          <h3>Design First</h3>
+          <p>Form and function aren't at war — they're allies. Every product looks as good as it performs.</p>
+        </div>
+        <div class="about-card reveal">
+          <div class="card-icon">🌍</div>
+          <h3>Global by Default</h3>
+          <p>We ship worldwide because great design doesn't have borders. Free shipping on every order, everywhere.</p>
+        </div>
+        <div class="about-card reveal">
+          <div class="card-icon">🔒</div>
+          <h3>Trust & Transparency</h3>
+          <p>No hidden fees, no fake reviews, no games. What you see is what you get — always.</p>
+        </div>
+        <div class="about-card reveal">
+          <div class="card-icon">♻️</div>
+          <h3>Sustainable Future</h3>
+          <p>Carbon-neutral shipping, recycled packaging, and partners who care about the planet as much as we do.</p>
+        </div>
+        <div class="about-card reveal">
+          <div class="card-icon">🚀</div>
+          <h3>Always Evolving</h3>
+          <p>We never settle. New drops, new categories, new partnerships — the Nexura catalog is always growing.</p>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="newsletter-section reveal">
+        <h2>Ready to Experience <span class="text-accent">Nexura</span>?</h2>
+        <p>Join thousands who have already upgraded their everyday.</p>
+        <div style="margin-top:var(--space-xl);">
+          <a href="products.html" class="btn btn-primary">Shop Now →</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">NEX<span>URA</span></a>
+          <p>Premium products for those who demand more.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Twitter">𝕏</a>
+            <a href="#" aria-label="Instagram">📷</a>
+            <a href="#" aria-label="YouTube">▶</a>
+            <a href="#" aria-label="Discord">💬</a>
+          </div>
+        </div>
+        <div class="footer-col"><h4>Shop</h4><a href="products.html">All Products</a><a href="products.html?category=Tech">Tech</a><a href="products.html?category=Fashion">Fashion</a></div>
+        <div class="footer-col"><h4>Company</h4><a href="about.html">About</a><a href="contact.html">Contact</a></div>
+        <div class="footer-col"><h4>Support</h4><a href="#">FAQ</a><a href="#">Shipping</a><a href="#">Returns</a></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 Nexura. All rights reserved.</span><span>Built with obsession.</span></div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/toast.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/cursor.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      setupThemeToggle();
+      setupNavbar();
+      setupCartSidebar();
+      setupCursor();
+      setupScrollReveal();
+    });
+  </script>
+</body>
+</html>

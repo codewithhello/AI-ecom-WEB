@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexura — Premium Modern E-Commerce</title>
+  <meta name="description" content="Nexura — A premium, futuristic e-commerce brand. Shop tech, fashion, gaming, audio, accessories, and lifestyle products.">
+  <link rel="icon" type="image/png" href="nnn.avif">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+  <!-- ═══════════ NAVBAR ═══════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">NEX<span>URA</span></a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">🌙</button>
+        <button class="cart-icon" id="cart-icon-btn" aria-label="Open cart">
+          🛒
+          <span class="cart-badge" id="cart-badge">0</span>
+        </button>
+        <div class="hamburger" id="hamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <div class="nav-overlay" id="nav-overlay"></div>
+
+  <!-- ═══════════ CART SIDEBAR ═══════════ -->
+  <div class="cart-overlay" id="cart-overlay"></div>
+  <aside class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-sidebar-header">
+      <h3>Your Cart</h3>
+      <button class="cart-sidebar-close" aria-label="Close cart">✕</button>
+    </div>
+    <div class="cart-sidebar-items"></div>
+    <div class="cart-sidebar-footer">
+      <div class="cart-total">
+        <span>Total</span>
+        <span class="cart-sidebar-total">$0</span>
+      </div>
+      <button class="btn btn-primary cart-sidebar-checkout">View Cart</button>
+    </div>
+  </aside>
+
+  <!-- ═══════════ HERO ═══════════ -->
+  <section class="hero" id="hero">
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <div class="hero-orb hero-orb-3"></div>
+
+    <div class="hero-content">
+      <div class="hero-tag">
+        <span class="dot"></span>
+        Now Shipping Worldwide
+      </div>
+      <h1>The Future<br><span class="text-gradient">Looks Bold</span></h1>
+      <p>Premium products crafted for those who refuse to blend in. Minimal design. Maximum impact.</p>
+      <div class="hero-buttons">
+        <a href="products.html" class="btn btn-primary">Shop Now →</a>
+        <a href="about.html" class="btn btn-ghost">Our Story</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ FEATURED PRODUCTS ═══════════ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2>Featured <span class="text-accent">Products</span></h2>
+        <p>Curated picks from our latest collection. Premium quality, aggressive design.</p>
+      </div>
+      <div class="products-grid stagger" id="featured-grid">
+        <!-- Rendered by JS -->
+      </div>
+      <div style="text-align:center; margin-top:var(--space-2xl);" class="reveal">
+        <a href="products.html" class="btn btn-ghost">View All Products →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ CATEGORIES ═══════════ -->
+  <section class="section" style="background: var(--bg-secondary);">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2>Shop by <span class="text-accent">Category</span></h2>
+        <p>Find exactly what you're looking for.</p>
+      </div>
+      <div class="categories-grid stagger" id="categories-grid">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ NEWSLETTER ═══════════ -->
+  <section class="section newsletter-section">
+    <div class="container">
+      <div class="reveal">
+        <h2>Stay in the <span class="text-accent">Loop</span></h2>
+        <p>Get exclusive drops, early access, and insider deals straight to your inbox.</p>
+        <form class="newsletter-form" onsubmit="event.preventDefault(); showToast('Subscribed successfully!', 'success'); this.reset();">
+          <input type="email" placeholder="Enter your email" required>
+          <button type="submit" class="btn btn-primary">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ FOOTER ═══════════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">NEX<span>URA</span></a>
+          <p>Premium products for those who demand more. Designed with obsession, built without compromise.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Twitter">𝕏</a>
+            <a href="#" aria-label="Instagram">📷</a>
+            <a href="#" aria-label="YouTube">▶</a>
+            <a href="#" aria-label="Discord">💬</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <a href="products.html">All Products</a>
+          <a href="products.html?category=Tech">Tech</a>
+          <a href="products.html?category=Fashion">Fashion</a>
+          <a href="products.html?category=Gaming">Gaming</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+          <a href="#">Careers</a>
+          <a href="#">Press</a>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <a href="#">FAQ</a>
+          <a href="#">Shipping</a>
+          <a href="#">Returns</a>
+          <a href="#">Privacy</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Nexura. All rights reserved.</span>
+        <span>Built with obsession.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════════ SCRIPTS ═══════════ -->
+  <script src="js/data.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/toast.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/cursor.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      setupThemeToggle();
+      setupNavbar();
+      setupCartSidebar();
+      setupModal();
+      setupCursor();
+      renderFeaturedProducts();
+      renderCategories();
+      setupScrollReveal();
+    });
+  </script>
+</body>
+</html>

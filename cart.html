@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart — Nexura</title>
+  <meta name="description" content="Review your Nexura cart. Adjust quantities, view totals, and proceed to checkout.">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">NEX<span>URA</span></a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">🌙</button>
+        <button class="cart-icon" id="cart-icon-btn" aria-label="Open cart">🛒<span class="cart-badge" id="cart-badge">0</span></button>
+        <div class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </nav>
+  <div class="nav-overlay" id="nav-overlay"></div>
+
+  <!-- CART SIDEBAR -->
+  <div class="cart-overlay" id="cart-overlay"></div>
+  <aside class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-sidebar-header"><h3>Your Cart</h3><button class="cart-sidebar-close" aria-label="Close cart">✕</button></div>
+    <div class="cart-sidebar-items"></div>
+    <div class="cart-sidebar-footer">
+      <div class="cart-total"><span>Total</span><span class="cart-sidebar-total">$0</span></div>
+      <button class="btn btn-primary cart-sidebar-checkout">View Cart</button>
+    </div>
+  </aside>
+
+  <!-- CART PAGE -->
+  <main class="cart-page page-enter">
+    <div class="container">
+      <div class="section-header" style="margin-bottom:var(--space-2xl); text-align:left;">
+        <h1>Your <span class="text-accent">Cart</span></h1>
+      </div>
+
+      <!-- Empty state -->
+      <div class="cart-empty" id="cart-empty" style="display:none;">
+        <div class="empty-icon">🛒</div>
+        <h3>Your cart is empty</h3>
+        <p>Looks like you haven't added anything yet. Let's fix that.</p>
+        <a href="products.html" class="btn btn-primary">Browse Products →</a>
+      </div>
+
+      <!-- Cart content -->
+      <div class="cart-layout" id="cart-content">
+        <div class="cart-items-list" id="cart-items-list">
+          <!-- Rendered by JS -->
+        </div>
+        <div class="order-summary" id="order-summary">
+          <h3>Order Summary</h3>
+          <div class="summary-row"><span>Subtotal</span><span id="summary-subtotal">$0</span></div>
+          <div class="summary-row"><span>Shipping</span><span id="summary-shipping">Free</span></div>
+          <div class="summary-row"><span>Tax (est.)</span><span id="summary-tax">$0</span></div>
+          <div class="summary-row total"><span>Total</span><span id="summary-total">$0</span></div>
+          <a href="checkout.html" class="btn btn-primary" id="checkout-btn">Proceed to Checkout →</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">NEX<span>URA</span></a>
+          <p>Premium products for those who demand more.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Twitter">𝕏</a>
+            <a href="#" aria-label="Instagram">📷</a>
+            <a href="#" aria-label="YouTube">▶</a>
+            <a href="#" aria-label="Discord">💬</a>
+          </div>
+        </div>
+        <div class="footer-col"><h4>Shop</h4><a href="products.html">All Products</a><a href="products.html?category=Tech">Tech</a><a href="products.html?category=Fashion">Fashion</a></div>
+        <div class="footer-col"><h4>Company</h4><a href="about.html">About</a><a href="contact.html">Contact</a></div>
+        <div class="footer-col"><h4>Support</h4><a href="#">FAQ</a><a href="#">Shipping</a><a href="#">Returns</a></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 Nexura. All rights reserved.</span><span>Built with obsession.</span></div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/toast.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/cursor.js"></script>
+  <script>
+    /* ── Render full cart page ── */
+    function renderCartPage() {
+      const cart = getCart();
+      const emptyEl = document.getElementById('cart-empty');
+      const contentEl = document.getElementById('cart-content');
+      const listEl = document.getElementById('cart-items-list');
+
+      if (cart.length === 0) {
+        if (emptyEl) emptyEl.style.display = 'block';
+        if (contentEl) contentEl.style.display = 'none';
+        return;
+      }
+
+      if (emptyEl) emptyEl.style.display = 'none';
+      if (contentEl) contentEl.style.display = 'grid';
+
+      /* Render items */
+      if (listEl) {
+        listEl.innerHTML = cart.map(item => {
+          const p = products.find(prod => prod.id === item.id);
+          if (!p) return '';
+          return `
+            <div class="cart-page-item">
+              <div class="cart-page-item-image">${p.emoji}</div>
+              <div class="cart-page-item-info">
+                <div class="cart-page-item-name">${p.name}</div>
+                <div class="cart-page-item-category">${p.category}</div>
+              </div>
+              <div class="cart-page-item-qty">
+                <button onclick="updateQuantity(${p.id}, -1)" aria-label="Decrease">−</button>
+                <span>${item.qty}</span>
+                <button onclick="updateQuantity(${p.id}, 1)" aria-label="Increase">+</button>
+              </div>
+              <div class="cart-page-item-price">$${p.price * item.qty}</div>
+              <button class="cart-item-remove" onclick="removeFromCart(${p.id})" aria-label="Remove">✕</button>
+            </div>
+          `;
+        }).join('');
+      }
+
+      /* Update summary */
+      const subtotal = getCartTotal();
+      const tax = Math.round(subtotal * 0.08);
+      const total = subtotal + tax;
+
+      const setTxt = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+
+      setTxt('summary-subtotal', `$${subtotal}`);
+      setTxt('summary-tax', `$${tax}`);
+      setTxt('summary-total', `$${total}`);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      setupThemeToggle();
+      setupNavbar();
+      setupCartSidebar();
+      setupCursor();
+      renderCartPage();
+    });
+  </script>
+</body>
+</html>
